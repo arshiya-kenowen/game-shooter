@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARSHIYA 3D SHOOTER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+
+  <section id="main-menu" class="screen">
+    <div class="menu-grid"></div>
+    <div class="menu-content">
+      <div class="eyebrow"><span class="pulse"></span> TACTICAL COMBAT SYSTEMS ONLINE</div>
+      <h1>ARSHIYA<span>3D</span></h1>
+      <p class="subtitle">ENTER THE COMBAT ZONE</p>
+      <p class="intro">A next-generation browser-based tactical shooter. Lock in, gear up, and survive.</p>
+      <div class="menu-actions">
+        <button id="play-btn" class="primary-btn">DEPLOY <span>↗</span></button>
+        <button id="weapons-btn" class="outline-btn">WEAPON LOADOUT</button>
+        <button id="settings-btn" class="outline-btn">SETTINGS</button>
+      </div>
+      <div class="menu-footer"><span>ARSHIYA COMBAT DIVISION</span><span>BUILD 1.0.0 / WEB</span></div>
+    </div>
+    <div class="menu-art"><div class="reticle-ring"></div><div class="art-line"></div><div class="art-label">FIELD<br>OPERATIVE<br><b>07</b></div></div>
+  </section>
+
+  <section id="weapon-screen" class="panel-screen hidden">
+    <div class="panel">
+      <button class="close-btn" data-close>×</button>
+      <div class="eyebrow">ARMORY / CONFIGURATION</div>
+      <h2>WEAPON <span>SELECTION</span></h2>
+      <p class="muted">Choose your active weapon. Number keys 1–7 also switch weapons in combat.</p>
+      <div id="weapon-list" class="weapon-list"></div>
+      <button class="primary-btn panel-back" data-close>CONFIRM LOADOUT</button>
+    </div>
+  </section>
+
+  <section id="settings-screen" class="panel-screen hidden">
+    <div class="panel settings-panel">
+      <button class="close-btn" data-close>×</button>
+      <div class="eyebrow">SYSTEM / PREFERENCES</div>
+      <h2>GAME <span>SETTINGS</span></h2>
+      <label class="setting-row">Mouse sensitivity <strong id="sens-value">1.0×</strong><input id="sensitivity" type="range" min="0.4" max="2.2" step="0.1" value="1"></label>
+      <label class="setting-row">Master volume <strong id="volume-value">70%</strong><input id="volume" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <label class="setting-row">Graphics quality <select id="quality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <p class="muted small">Changes apply immediately. Pointer lock is required for mouse aiming.</p>
+      <button class="primary-btn panel-back" data-close>DONE</button>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="screen hidden">
+    <div class="pause-card">
+      <div class="eyebrow">MISSION PAUSED</div><h2>TAKE A <span>BREATHER</span></h2>
+      <button id="resume-btn" class="primary-btn">RESUME MISSION</button>
+      <button id="restart-btn" class="outline-btn">RESTART MISSION</button>
+      <button id="quit-btn" class="outline-btn">RETURN TO MENU</button>
+    </div>
+  </section>
+
+  <section id="gameover-screen" class="screen hidden">
+    <div class="pause-card">
+      <div class="eyebrow">COMBAT REPORT</div><h2 id="result-title">MISSION <span>FAILED</span></h2>
+      <p id="result-copy" class="muted">Your operation has ended.</p>
+      <div class="result-stats"><div><b id="final-kills">0</b><small>ELIMINATIONS</small></div><div><b id="final-score">0</b><small>SCORE</small></div></div>
+      <button id="again-btn" class="primary-btn">PLAY AGAIN</button>
+      <button id="menu-btn" class="outline-btn">MAIN MENU</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="topbar"><div class="mission-tag"><span class="live-dot"></span><div><b id="mission-name">OPERATION: DUSTLINE</b><small id="mission-objective">ELIMINATE HOSTILES</small></div></div><div class="top-stats"><span>WAVE <b id="wave">01</b></span><span>KILLS <b id="kills">00</b></span><span>SCORE <b id="score">0000</b></span></div><button id="pause-btn">Ⅱ</button></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="hit-marker" id="hit-marker">×</div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="bottom-left">
+      <div class="vital"><div class="vital-head"><span>HEALTH</span><b id="health-num">100</b></div><div class="bar"><i id="health-bar"></i></div></div>
+      <div class="vital armor"><div class="vital-head"><span>ARMOR</span><b id="armor-num">75</b></div><div class="bar"><i id="armor-bar"></i></div></div>
+    </div>
+    <div class="bottom-right"><div class="weapon-name"><small>ACTIVE WEAPON</small><b id="weapon-name">VANGUARD AR</b></div><div class="ammo"><b id="ammo">30</b><span>/</span><small id="reserve">120</small></div><div class="ammo-caption">AMMO</div></div>
+    <div class="minimap"><div class="map-title">TACTICAL MAP <span>● LIVE</span></div><canvas id="map-canvas" width="160" height="160"></canvas></div>
+    <div class="controls-hint">WASD MOVE&nbsp; · &nbsp;SHIFT SPRINT&nbsp; · &nbsp;SPACE JUMP&nbsp; · &nbsp;R RELOAD&nbsp; · &nbsp;1–7 WEAPONS</div>
+    <div id="toast"></div>
+  </div>
+  <div id="start-hint" class="hidden">CLICK TO CAPTURE MOUSE <span>ESC TO PAUSE</span></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
